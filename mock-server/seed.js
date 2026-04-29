@@ -32,13 +32,13 @@ export function seed() {
     checkInCode: 'NGUYEN205',
   });
 
-  // Demo driver: username = roomNumber = "driver", password = "123"
+  // Demo driver: username = roomNumber = "mike", password = "123"
   // Frontend staff login sends { username, password } where username = roomNumber field
   const driverId = nextId();
   const driver = {
     id: String(driverId),
     role: 'DRIVER',
-    roomNumber: 'driver',    // acts as username for staff auth
+    roomNumber: 'mike',    // acts as username for staff auth
     password: '123',
     lastName: 'Driver',
     fullName: 'Mike Driver',
