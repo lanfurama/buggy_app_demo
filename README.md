@@ -1,70 +1,85 @@
-# InterContinental Danang — Digital Concierge
+# Buggy Demo — Driver + Guest Frontend
 
-## Chạy nhanh
+Demo standalone source for a luxury resort buggy dispatch + digital concierge PWA. Includes:
+
+- React 19 + TypeScript + Vite frontend (Guest + Driver modules only)
+- Mock Express backend (in-memory state, resets on restart)
+- Optional Gemini AI integration for the concierge chatbot
+
+## Quickstart
 
 ```bash
 npm install
-npm run dev
+npm run mock   # Terminal 1 — Express mock backend on :8008
+npm run dev    # Terminal 2 — Vite dev server on :8007
 ```
 
-Truy cập: **http://localhost:8007**
+Open <http://localhost:8007>.
 
----
+## Demo accounts
 
-## Cấu hình `.env`
+| Role   | Login                                |
+|--------|--------------------------------------|
+| Guest  | Room `101`, Last name `Smith`        |
+| Driver | Username `mike`, Password `123`      |
 
-Sao chép từ file mẫu:
+## Optional: enable real Gemini AI
 
-```bash
-cp env-template.txt .env
+Copy `.env.example` to `.env` and set:
+
+```
+VITE_GEMINI_API_KEY=your_google_ai_studio_key
 ```
 
-Các giá trị cần điền:
+Without a key, the chatbot returns canned demo replies.
 
-| Biến | Mô tả |
-|------|-------|
-| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Thông tin kết nối PostgreSQL |
-| `VITE_GEMINI_API_KEY` | API key Gemini AI (lấy tại [aistudio.google.com](https://aistudio.google.com/app/apikey)) |
-| `PORT` | Port server (mặc định `8007`) |
+## Architecture
 
----
-
-## Seed Database (lần đầu)
-
-Nếu cần khởi tạo data mẫu vào database trắng:
-
-```bash
-psql -h <DB_HOST> -p <DB_PORT> -U <DB_USER> -d <DB_NAME> -f migrations/buggy_app_intercontinental.sql
+```
+buggy-demo/
+├── App.tsx, index.tsx, index.html        # FE entry
+├── components/                            # UI (driver/, guest/, shared)
+├── pages/                                 # Login pages
+├── hooks/                                 # ~25 custom hooks
+├── contexts/                              # Buggy status, language
+├── services/                              # API client, data, gemini hybrid
+├── config/                                # Demo resort config, translations (en+vi)
+├── utils/                                 # Pure logic (GPS, AI assignment, etc)
+└── mock-server/
+    ├── server.js                          # Express entry, port 8008
+    ├── state.js                           # In-memory Maps
+    ├── seed.js                            # Demo data
+    └── routes/                            # Auth, rides, drivers, menu, etc
 ```
 
-> **Lưu ý:** File này chỉ insert data, **không tạo bảng**. Database phải đã có schema sẵn.  
-> Nếu database đã có data thì **không cần chạy** (sẽ lỗi duplicate key).
+## Features
 
----
+**Guest module:**
+- Buggy booking (pickup/dropoff, live driver tracking, chat)
+- Service request (Dining, Spa, Pool, Butler)
+- Events list, promotions, account
+- Multilingual (EN + VI)
+- Concierge chatbot (mock or real Gemini)
 
-## Lệnh khác
+**Driver module:**
+- Driver portal with ride queue, accept/arrive/pickup/drop-off flow
+- Live GPS update, schedule view, history
+- Voice announcements (TTS) for incoming rides
 
-| Lệnh | Mô tả |
-|------|-------|
-| `npm run build` | Build frontend production |
-| `npm run generate-ssl` | Tạo SSL certificate tự ký |
-| `npm run dev:https` | Chạy với HTTPS |
-| `npm run export-accounts` | Xuất danh sách tài khoản ra Excel |
-| `npm run test` | Chạy unit tests |
+## Mock backend behavior
 
----
+- Demo guest creates a ride → status `SEARCHING`
+- After 3 seconds, server auto-assigns to driver `mike` → `ASSIGNED`
+- Driver can manually move through `ARRIVING` → `ON_TRIP` → `COMPLETED` via the portal UI
+- Driver position simulated as straight-line movement toward target every 2 seconds
 
-## Đường dẫn đăng nhập
+## Limitations
 
-| Vai trò | Đường dẫn |
-|---------|-----------|
-| Khách | `/login` |
-| Staff | `/staff/login` |
-| Driver | `/driver/login` |
-| Reception | `/reception/login` |
-| Supervisor | `/supervisor/login` |
-| Admin | `/admin/login` |
+- All state resets when mock server restarts
+- No web push (notifications use polling)
+- No native build — Capacitor / Android removed
+- No real authentication (plaintext password in demo)
 
----
+## License
 
-Xem hướng dẫn sử dụng đầy đủ: [`INTERCONTINENTAL_DIGITAL_CONCIERGE_DOCUMENT.md`](./INTERCONTINENTAL_DIGITAL_CONCIERGE_DOCUMENT.md)
+Demo / handoff source. Do not deploy to production without replacing the mock backend with a real API.
