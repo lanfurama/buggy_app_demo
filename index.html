@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Digital Concierge</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#14532d">
+    
+    <!-- Apple iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Digital Concierge">
+    <link rel="apple-touch-icon" href="/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512x512.png">
+    
+    <!-- Standard Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512x512.png">
+    
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileColor" content="#14532d">
+    <meta name="msapplication-TileImage" content="/icon-192x192.png">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    
+    <!-- Additional PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Digital Concierge">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700;900&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Barlow', 'Lato', sans-serif;
+            background-color: #fefce8;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Barlow', 'Playfair Display', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .font-serif-italic,
+        .font-instrument {
+            font-family: 'Instrument Serif', 'Playfair Display', serif;
+            font-style: italic;
+            letter-spacing: -0.02em;
+        }
+
+        .font-barlow {
+            font-family: 'Barlow', 'Lato', sans-serif;
+        }
+
+        /* Custom scrollbar for chat */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Admin tab bar: horizontal scroll on tablet (visible thin scrollbar + iOS momentum) */
+        .admin-tabs-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgb(148 163 184) rgb(243 244 246);
+        }
+
+        .admin-tabs-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .admin-tabs-scroll::-webkit-scrollbar-track {
+            background: rgb(243 244 246);
+        }
+
+        .admin-tabs-scroll::-webkit-scrollbar-thumb {
+            background: rgb(148 163 184);
+            border-radius: 3px;
+        }
+
+        /* Disable pinch zoom on mobile */
+        html,
+        body {
+            touch-action: pan-x pan-y;
+            -ms-touch-action: pan-x pan-y;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Allow text selection in inputs and textareas */
+        input,
+        textarea,
+        select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        /* Ensure text color and cursor visibility in inputs */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="search"],
+        input[type="tel"],
+        input[type="number"],
+        textarea {
+            color: #111827 !important;
+            /* text-gray-900 */
+            caret-color: #16a34a !important;
+            /* green-600 */
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #9ca3af !important;
+            /* text-gray-400 */
+            opacity: 1;
+        }
+
+        /* Ensure cursor is visible on focus */
+        input:focus,
+        textarea:focus {
+            caret-color: #16a34a !important;
+        }
+
+        /* Prevent double-tap zoom and pinch zoom on all elements */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: pan-x pan-y;
+        }
+
+        /* Re-allow normal touch on inputs/textareas */
+        input, textarea, select {
+            touch-action: auto;
+        }
+
+        /* Allow tap/click events on interactive elements */
+        button, a, [role="button"], [role="tab"], [role="menuitem"] {
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 768px) {
+            html {
+                touch-action: pan-x pan-y;
+                -ms-touch-action: pan-x pan-y;
+            }
+
+            body {
+                touch-action: pan-x pan-y;
+                -ms-touch-action: pan-x pan-y;
+                overflow-x: hidden;
+            }
+        }
+
+        /* Safe area insets for notched devices (Driver Portal, etc.) */
+        .safe-area-top {
+            padding-top: max(0.75rem, env(safe-area-inset-top)) !important;
+        }
+        /* Fixed bottom navigation bar for mobile */
+        .safe-area-bottom {
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom)) !important;
+        }
+
+        /* Ensure bottom nav is always fixed on mobile */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+
+            /* Prevent body scroll when bottom nav is visible */
+            body:has(.safe-area-bottom) {
+                overflow-x: hidden;
+            }
+
+            /* Ensure fixed positioning works on all mobile browsers */
+            .safe-area-bottom {
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                transform: translateZ(0);
+                -webkit-transform: translateZ(0);
+            }
+        }
+
+        /* No animations - performance */
+
+        /* Custom thin scrollbar for modern look */
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
+        .scrollbar-thumb-emerald-300::-webkit-scrollbar-thumb {
+            background: #6ee7b7;
+        }
+
+        .scrollbar-track-gray-100::-webkit-scrollbar-track {
+            background: #f3f4f6;
+        }
+
+        /* Focus visible for better accessibility */
+        *:focus-visible {
+            outline: 2px solid #16a34a;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* Prevent text selection on buttons for better mobile UX */
+        button {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* =========================================
+         MOBILE RESPONSIVE UTILITIES
+         ========================================= */
+
+        /* Touch-friendly button defaults (44px minimum) */
+        .touch-btn {
+            min-width: 44px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Large touch target for primary actions (48px) */
+        .touch-btn-lg {
+            min-width: 48px;
+            min-height: 48px;
+        }
+
+        /* Extra large for FAB and critical buttons (56px) */
+        .touch-btn-xl {
+            min-width: 56px;
+            min-height: 56px;
+        }
+
+        /* Mobile-first typography with clamp */
+        .text-responsive-sm {
+            font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+        }
+
+        .text-responsive-base {
+            font-size: clamp(0.875rem, 3vw, 1rem);
+        }
+
+        .text-responsive-lg {
+            font-size: clamp(1rem, 3.5vw, 1.125rem);
+        }
+
+        /* Mobile card layout improvements */
+        @media (max-width: 480px) {
+
+            /* Stack horizontal layouts on very small screens */
+            .mobile-stack {
+                flex-direction: column !important;
+                align-items: stretch !important;
+            }
+
+            /* Full width buttons on mobile */
+            .mobile-full-btn {
+                width: 100% !important;
+                min-height: 52px !important;
+            }
+
+            /* Reduce padding on very small screens */
+            .mobile-compact-padding {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+
+            /* Larger touch targets on mobile */
+            .mobile-touch-target {
+                min-height: 48px !important;
+                padding-top: 0.75rem !important;
+                padding-bottom: 0.75rem !important;
+            }
+        }
+
+        /* Improve mobile scroll performance */
+        .scroll-mobile {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+    </style>
+    <script>
+        // Prevent pinch-to-zoom on iOS Safari (ignores user-scalable=no since iOS 10+)
+        document.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
+        document.addEventListener('gesturechange', function(e) { e.preventDefault(); }, { passive: false });
+        document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { passive: false });
+        // Prevent multi-touch zoom
+        document.addEventListener('touchmove', function(e) {
+            if (e.touches.length > 1) { e.preventDefault(); }
+        }, { passive: false });
+        // Prevent double-tap zoom
+        var lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            var now = Date.now();
+            if (now - lastTouchEnd <= 300) { e.preventDefault(); }
+            lastTouchEnd = now;
+        }, { passive: false });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+    <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <div id="root">
+        <style>
+            .loading-container {
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                background: linear-gradient(180deg, #ffffff 0%, #fefce8 60%, #f0fdf4 100%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .logo-container {
+                width: 4rem;
+                height: 4rem;
+                background-color: #16a34a;
+                /* green-600 */
+                border-radius: 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 1.5rem;
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+
+            .logo-text {
+                color: white;
+                font-family: 'Instrument Serif', 'Playfair Display', serif;
+                font-size: 2.25rem;
+                font-weight: 700;
+                line-height: 1;
+            }
+
+            .brand-name {
+                font-family: 'Barlow', sans-serif;
+                font-size: 1.125rem;
+                font-weight: 700;
+                color: #14532d;
+                /* green-900 */
+                letter-spacing: 0.05em;
+                margin-bottom: 0.25rem;
+            }
+
+            .brand-location {
+                font-family: 'Barlow', sans-serif;
+                font-size: 0.75rem;
+                color: #16a34a;
+                /* green-600 */
+                text-transform: uppercase;
+                letter-spacing: 0.25em;
+            }
+
+            .spinner {
+                margin-top: 2rem;
+                width: 1.5rem;
+                height: 1.5rem;
+                border: 2px solid #e5e7eb;
+                border-top-color: #16a34a;
+                border-radius: 50%;
+            }
+        </style>
+        <div class="loading-container" id="initial-loader">
+            <div class="logo-container" style="background: transparent; box-shadow: none;">
+                <img src="/logo.png" alt="Furama Logo" class="w-full h-full object-contain" />
+            </div>
+            <div class="brand-name" id="loading-resort-name">RESORT</div>
+            <div class="brand-location" id="loading-resort-location">LOADING</div>
+            <div class="spinner"></div>
+        </div>
+        <script>
+            // Auto-hide loader when React mounts and removes this element, 
+            // but just in case, we can listen for window load
+            window.addEventListener('load', () => {
+                // The React app will likely replace the root content, 
+                // effectively removing this loader if it's inside #root.
+                // However, often static loaders are siblings to #root.
+                // In this case, it's INSIDE #root (based on previous file view),
+                // so React will blow it away automatically when it renders.
+                // No extra script needed technically, but good to know.
+            });
+        </script>
+    </div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

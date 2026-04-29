@@ -1,0 +1,31 @@
+<h2>Map Height cho Mobile — Chọn tỷ lệ</h2>
+<p class="subtitle">Trên phone 375px width (iPhone SE), map chiếm bao nhiêu?</p>
+
+<div class="options">
+  <div class="option" data-choice="25vh" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>25vh (~160px) — Compact</h3>
+      <div style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);height:100px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#0369a1;font-weight:700;font-size:11px;margin:8px 0">🗺️ Map preview</div>
+      <p>Chỉ đủ thấy driver marker + next stop. Timeline stops hiện đầy đủ không cần scroll. <b>Tốt nhất cho phone nhỏ.</b></p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="20vh" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>20vh (~130px) — Mini</h3>
+      <div style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);height:75px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#0369a1;font-weight:700;font-size:11px;margin:8px 0">🗺️ Mini map</div>
+      <p>Map rất nhỏ, chỉ để xác nhận hướng. Timeline + action button luôn trong thumb zone. <b>Tối ưu cho thao tác nhanh.</b></p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="hide-map" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Ẩn map — chỉ hiện khi tap</h3>
+      <div style="background:#f1f5f9;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#64748b;font-weight:600;font-size:11px;margin:8px 0;border:1px dashed #cbd5e1">📍 Tap để xem bản đồ ↕</div>
+      <p>Mặc định ẩn map, driver tap để mở/đóng. Toàn bộ màn hình cho timeline + action. <b>Grab style — driver quen đường không cần map.</b></p>
+    </div>
+  </div>
+</div>

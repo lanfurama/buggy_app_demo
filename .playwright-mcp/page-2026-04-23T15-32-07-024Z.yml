@@ -1,0 +1,16 @@
+- generic [ref=e3]:
+  - navigation [ref=e6]:
+    - button "Quay lại" [ref=e7] [cursor=pointer]:
+      - generic [ref=e9]: L
+    - button "Bắt đầu làm việc" [ref=e10] [cursor=pointer]:
+      - generic [ref=e11]: Bắt đầu làm việc
+      - img [ref=e13]
+  - main [ref=e16]:
+    - generic [ref=e17]: Furama
+    - heading "Cổng tài xế" [level=1] [ref=e19]
+    - heading "at your service" [level=2] [ref=e20]
+    - paragraph [ref=e21]: Chào mừng trở lại · Đăng nhập vào tài khoản
+    - button "Đăng nhập vào tài khoản" [ref=e22] [cursor=pointer]:
+      - img [ref=e24]
+      - text: Đăng nhập vào tài khoản
+    - generic [ref=e27]: © 2025 Furama Resort Danang. Bảo lưu mọi quyền.

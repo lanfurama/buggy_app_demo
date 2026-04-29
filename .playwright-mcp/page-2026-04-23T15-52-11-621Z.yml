@@ -1,0 +1,8 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - img "Furama Logo" [ref=e5]
+    - heading "FURAMA" [level=1] [ref=e6]
+    - paragraph [ref=e7]: Danang
+  - generic [ref=e8]:
+    - img [ref=e9]
+    - paragraph [ref=e11]: Loading...

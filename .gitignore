@@ -1,0 +1,122 @@
+# Worktrees
+.worktrees/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment variables - QUAN TRỌNG: Không commit file .env
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.test
+.env.*.backup
+
+# Backup files - Không commit file backup
+*.backup
+*.bak
+*.old
+*.orig
+*.tmp
+*~
+
+# SSL Certificates & Keys - QUAN TRỌNG: Không commit chứng chỉ thực
+certs/*.key
+certs/*.crt
+certs/*.pem
+certs/*.p12
+certs/*.pfx
+*.key
+*.crt
+*.pem
+*.p12
+*.pfx
+!certs/.gitkeep
+
+# Database dumps & SQL files with sensitive data
+*.sql.dump
+*.sql.backup
+*.dump
+database_backup/
+db_backup/
+
+# API Keys & Secrets - File có thể chứa thông tin nhạy cảm
+*secret*
+*password*
+*credential*
+*api-key*
+*apikey*
+config.local.*
+secrets.json
+credentials.json
+
+# Build artifacts & cache
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+.turbo/
+build/
+out/
+*.tsbuildinfo
+
+# Capacitor / Android / iOS - QUAN TRỌNG: Không commit keystore
+android/
+ios/
+.capacitor/
+*.jks
+*.keystore
+*.mobileprovision
+*.p12
+*.cer
+keystore-info.txt
+keystore.properties
+driver-app/keystore-info.txt
+driver-app/android/keystore.properties
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Thumbs.db
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Test coverage & reports
+coverage/
+*.lcov
+.nyc_output/
+test-results/
+playwright-report/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp

@@ -1,0 +1,138 @@
+- generic [ref=e14]:
+  - banner [ref=e15]:
+    - generic [ref=e16]:
+      - button "Hồ sơ" [ref=e17] [cursor=pointer]:
+        - generic [ref=e18]:
+          - generic [ref=e20]: MN
+          - img [ref=e22]
+      - generic [ref=e25]:
+        - generic [ref=e26]: Mr. Nguyễn Thanh Bình
+        - generic [ref=e27]:
+          - generic [ref=e28]:
+            - img [ref=e29]
+            - generic [ref=e31]: "5.0"
+          - generic [ref=e32]: GPS yếu
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - button "EN" [ref=e36] [cursor=pointer]
+          - button "VI" [ref=e37] [cursor=pointer]
+        - button "Thông báo (22 Thông báo)" [ref=e40] [cursor=pointer]:
+          - img [ref=e41]
+          - generic [ref=e44]: 9+
+        - button "Đăng xuất" [ref=e46] [cursor=pointer]:
+          - img [ref=e47]
+  - generic [ref=e130]:
+    - generic [ref=e131]:
+      - paragraph [ref=e132]: 3 chuyến đã hoàn thành
+      - generic [ref=e133]:
+        - generic [ref=e134]: Tìm trong lịch sử chuyến
+        - img
+        - searchbox "Tìm trong lịch sử chuyến" [ref=e135]
+      - tablist "Lọc lịch sử chuyến" [ref=e136]:
+        - tab "Tất cả(3)" [selected] [ref=e137] [cursor=pointer]:
+          - text: Tất cả
+          - generic [ref=e138]: (3)
+        - tab "Walk-in(0)" [disabled] [ref=e139]:
+          - text: Walk-in
+          - generic [ref=e140]: (0)
+        - tab "Phòng(3)" [ref=e141] [cursor=pointer]:
+          - text: Phòng
+          - generic [ref=e142]: (3)
+        - tab "Gộp chuyến(0)" [disabled] [ref=e143]:
+          - text: Gộp chuyến
+          - generic [ref=e144]: (0)
+    - generic [ref=e145]:
+      - article [ref=e146]:
+        - generic [ref=e147]:
+          - generic [ref=e148]:
+            - generic [ref=e149]: Phòng
+            - heading "......" [level=3] [ref=e150]
+            - paragraph [ref=e151]: Guest ......
+          - generic [ref=e152]:
+            - generic [ref=e153]:
+              - img [ref=e154]
+              - generic [ref=e159]: VIP3
+            - generic [ref=e160]:
+              - img [ref=e161]
+              - generic [ref=e164]: 4064 phút
+        - generic [ref=e165]:
+          - img [ref=e169]
+          - generic [ref=e171]:
+            - generic [ref=e172]: R15
+            - generic [ref=e173]: Villas Lobby / Reception
+        - generic [ref=e174]:
+          - paragraph [ref=e175]: 13/04/2026
+          - paragraph [ref=e176]:
+            - generic [ref=e177]: Gửi
+            - generic [ref=e178]: 10:51
+            - generic [ref=e179]: ·
+            - generic [ref=e180]: Đón
+            - generic [ref=e181]: 11:02
+            - generic [ref=e182]: ·
+            - generic [ref=e183]: Trả
+            - generic [ref=e184]: 06:45
+      - article [ref=e185]:
+        - generic [ref=e186]:
+          - generic [ref=e187]:
+            - generic [ref=e188]: Phòng
+            - heading "..." [level=3] [ref=e189]
+            - paragraph [ref=e190]: Guest ...
+          - generic [ref=e192]:
+            - img [ref=e193]
+            - generic [ref=e198]: VIP3
+        - generic [ref=e199]:
+          - img [ref=e203]
+          - generic [ref=e205]:
+            - generic [ref=e206]: Villas Lobby / Reception
+            - generic [ref=e207]: S38
+        - generic [ref=e208]:
+          - paragraph [ref=e209]: 13/04/2026
+          - paragraph [ref=e210]:
+            - generic [ref=e211]: Gửi
+            - generic [ref=e212]: 10:44
+            - generic [ref=e213]: ·
+            - generic [ref=e214]: Đón
+            - generic [ref=e215]: 09:57
+            - generic [ref=e216]: ·
+            - generic [ref=e217]: Trả
+            - generic [ref=e218]: 09:57
+      - article [ref=e219]:
+        - generic [ref=e220]:
+          - generic [ref=e221]:
+            - generic [ref=e222]: Phòng
+            - heading "." [level=3] [ref=e223]
+            - paragraph [ref=e224]: Guest .
+          - generic [ref=e226]:
+            - img [ref=e227]
+            - generic [ref=e232]: VIP3
+        - generic [ref=e233]:
+          - img [ref=e237]
+          - generic [ref=e239]:
+            - generic [ref=e240]: P27
+            - generic [ref=e241]: Villas Central Pool
+        - generic [ref=e242]:
+          - paragraph [ref=e243]: 13/04/2026
+          - paragraph [ref=e244]:
+            - generic [ref=e245]: Gửi
+            - generic [ref=e246]: 10:28
+            - generic [ref=e247]: ·
+            - generic [ref=e248]: Đón
+            - generic [ref=e249]: 10:29
+            - generic [ref=e250]: ·
+            - generic [ref=e251]: Trả
+            - generic [ref=e252]: 10:29
+  - generic [ref=e97]:
+    - button "Đổi xe" [ref=e98] [cursor=pointer]:
+      - img [ref=e100]
+      - generic [ref=e105]: VIP3
+    - button "1 Yêu cầu" [ref=e107] [cursor=pointer]:
+      - generic [ref=e109]:
+        - img [ref=e110]
+        - generic [ref=e113]: "1"
+      - generic [ref=e114]: Yêu cầu
+    - button "Chat" [disabled] [ref=e116]:
+      - img [ref=e119]
+      - generic [ref=e121]: Chat
+    - button "Lịch sử" [active] [ref=e123] [cursor=pointer]:
+      - img [ref=e125]
+      - generic [ref=e129]: Lịch sử
