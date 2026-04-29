@@ -233,6 +233,11 @@ export const DriverLogin: React.FC<DriverLoginProps> = ({ onLoginSuccess, setLan
                 </span>
               </button>
 
+              {/* Demo hint */}
+              <div className="mt-3 text-center text-xs text-gray-500 bg-yellow-50 border border-yellow-200 rounded-md py-2 px-3">
+                <strong>Demo:</strong> Username <code>mike</code> · Password <code>123</code>
+              </div>
+
               <p className="pt-2 text-center font-barlow text-[11px] text-gray-400 tracking-wide">
                 {t('login_copyright')}
               </p>

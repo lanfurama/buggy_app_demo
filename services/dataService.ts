@@ -2832,3 +2832,11 @@ export const getActiveResortUiConfig = async (): Promise<ResortUiConfigRow | nul
     return null;
   }
 };
+
+export const updateUserNotes = async (roomNumber: string, notes: string): Promise<void> => {
+  try {
+    await apiClient.patch(`/guests/${roomNumber}/notes`, { notes });
+  } catch {
+    // Non-critical — notes update silently fails in demo
+  }
+};

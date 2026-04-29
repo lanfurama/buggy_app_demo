@@ -371,6 +371,11 @@ export const GuestLogin: React.FC<GuestLoginProps> = memo(({ onLoginSuccess, set
                 </>
               )}
             </button>
+
+            {/* Demo hint */}
+            <div className="mt-3 text-center text-xs text-gray-500 bg-yellow-50 border border-yellow-200 rounded-md py-2 px-3">
+              <strong>Demo:</strong> Room <code>101</code> · Last name <code>Smith</code>
+            </div>
           </form>
         </div>
 
