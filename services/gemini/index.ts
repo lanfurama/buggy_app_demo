@@ -3,7 +3,6 @@ export { parseStepResponse } from './stepParser.js';
 export { matchLocationWithAI } from './matchLocationWithAI.js';
 export { parseRideRequestFallback } from './rideParserFallback.js';
 export { extractRoomNumber } from './extractRoomNumber.js';
-export { parseAdminInput } from './adminParser.js';
 export { createChatSession, checkAiHealth } from './chatSession.js';
 export { translateText, generateTranslations } from './translateService.js';
 export { categorizeMessage } from './categorize.js';
