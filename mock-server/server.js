@@ -13,6 +13,9 @@ import { serviceRequestsRouter } from './routes/serviceRequests.js';
 import { eventsRouter } from './routes/events.js';
 import { promotionsRouter } from './routes/promotions.js';
 import { resortUiConfigRouter } from './routes/resortUiConfig.js';
+import { chatMessagesRouter } from './routes/chatMessages.js';
+import { notificationsRouter } from './routes/notifications.js';
+import { chatbotRouter } from './routes/chatbot.js';
 
 const PORT = process.env.MOCK_PORT || 8008;
 const app = express();
@@ -38,6 +41,9 @@ v1.use('/service-requests', serviceRequestsRouter);
 v1.use('/resort-events', eventsRouter);
 v1.use('/promotions', promotionsRouter);
 v1.use('/resort-ui-config', resortUiConfigRouter);
+v1.use('/chat-messages', chatMessagesRouter);
+v1.use('/notifications', notificationsRouter);
+v1.use('/chatbot', chatbotRouter);
 app.use('/api/v1', v1);
 
 // Health check
