@@ -6,38 +6,16 @@ import { ServiceMenu } from './components/guest/ServiceRequest/components/Servic
 import NotificationBell from './components/NotificationBell';
 import Loading from './components/Loading';
 import GuestLoginPage from './pages/GuestLoginPage';
-import AdminLoginPage from './pages/AdminLoginPage';
-import StaffLoginPage from './pages/StaffLoginPage';
 import DriverLoginPage from './pages/DriverLoginPage';
-import ReceptionLoginPage from './pages/ReceptionLoginPage';
-import SupervisorLoginPage from './pages/SupervisorLoginPage';
-import CollectionLoginPage from './pages/CollectionLoginPage';
 
 // Lazy load large components
 const BuggyBooking = lazy(() => import('./components/guest/BuggyRequest'));
 const ConciergeChat = lazy(() => import('./components/ConciergeChat'));
 const ServiceBooking = lazy(() => import('./components/guest/ServiceRequest'));
 const EventsList = lazy(() => import('./components/EventsList'));
-const AdminShell = lazy(() => import('./components/admin/AdminShell').then(m => ({ default: m.AdminShell })));
-import { AdminRouteGuard } from './components/admin/AdminRouteGuard';
-const LocationsTab = lazy(() => import('./components/admin/tabs/Locations/LocationsTab').then(m => ({ default: m.LocationsTab })));
-const MenuTab = lazy(() => import('./components/admin/tabs/Menu/MenuTab').then(m => ({ default: m.MenuTab })));
-const EventsTab = lazy(() => import('./components/admin/tabs/Events/EventsTab').then(m => ({ default: m.EventsTab })));
-const PromosTab = lazy(() => import('./components/admin/tabs/Promos/PromosTab').then(m => ({ default: m.PromosTab })));
-const UsersTab = lazy(() => import('./components/admin/tabs/Users/UsersTab').then(m => ({ default: m.UsersTab })));
-const GuestsTab = lazy(() => import('./components/admin/tabs/Guests/GuestsTab').then(m => ({ default: m.GuestsTab })));
-const RoomsTab = lazy(() => import('./components/admin/tabs/Rooms/RoomsTab').then(m => ({ default: m.RoomsTab })));
-const HistoryTab = lazy(() => import('./components/admin/tabs/History/HistoryTab').then(m => ({ default: m.HistoryTab })));
-const FleetTab = lazy(() => import('./components/admin/tabs/Fleet/FleetTab').then(m => ({ default: m.FleetTab })));
-const VehiclesTab = lazy(() => import('./components/admin/tabs/Vehicles/VehiclesTab').then(m => ({ default: m.VehiclesTab })));
-const ResortUiTab = lazy(() => import('./components/admin/tabs/ResortUi/ResortUiTab').then(m => ({ default: m.ResortUiTab })));
-const ChatbotModule = lazy(() => import('./components/admin/tabs/Chatbot').then(m => ({ default: m.ChatbotModule })));
 const DriverPortal = lazy(() => import('./components/DriverPortal'));
-const StaffPortal = lazy(() => import('./components/staff').then(m => ({ default: m.StaffPortal })));
-const ReceptionPortal = lazy(() => import('./components/ReceptionPortal'));
 const GuestAccount = lazy(() => import('./components/GuestAccount'));
 const ActiveOrders = lazy(() => import('./components/ActiveOrders'));
-const SupervisorShell = lazy(() => import('./components/supervisor').then(m => ({ default: m.SupervisorShell })));
 import { getPromotions, getActiveGuestOrders, fetchUserLanguage, normalizeLanguageCode } from './services/dataService';
 import { getLocalizedValue } from './utils/i18nUtils';
 import { BuggyStatus } from './types';
@@ -171,20 +149,8 @@ const AppContent: React.FC = () => {
   useEffect(() => {
     if (location.pathname.includes('/login') && user) {
       switch (user.role) {
-        case UserRole.ADMIN:
-          navigate('/admin', { replace: true });
-          break;
-        case UserRole.SUPERVISOR:
-          navigate('/supervisor', { replace: true });
-          break;
         case UserRole.DRIVER:
           navigate('/driver', { replace: true });
-          break;
-        case UserRole.STAFF:
-          navigate('/staff', { replace: true });
-          break;
-        case UserRole.RECEPTION:
-          navigate('/reception', { replace: true });
           break;
         default:
           navigate('/', { replace: true });
@@ -224,20 +190,8 @@ const AppContent: React.FC = () => {
 
     // Redirect về trang login của role tương ứng
     switch (userRole) {
-      case UserRole.RECEPTION:
-        navigate('/reception/login');
-        break;
-      case UserRole.STAFF:
-        navigate('/staff/login');
-        break;
       case UserRole.DRIVER:
         navigate('/driver/login');
-        break;
-      case UserRole.SUPERVISOR:
-        navigate('/supervisor/login');
-        break;
-      case UserRole.ADMIN:
-        navigate('/admin/login');
         break;
       default:
         navigate('/');
@@ -301,100 +255,6 @@ const AppContent: React.FC = () => {
     const interval = setInterval(syncLang, 30000);
     return () => clearInterval(interval);
   }, [user?.roomNumber]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Wrapper Components to load user from localStorage
-  const AdminDashboardWrapper: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
-    const [currentUser, setCurrentUser] = useState<User | null>(null);
-
-    useEffect(() => {
-      try {
-        if (typeof window !== 'undefined' && window.localStorage) {
-          const savedUser = localStorage.getItem('furama_user');
-          if (savedUser) {
-            try {
-              setCurrentUser(JSON.parse(savedUser));
-            } catch (e) {
-              console.error('Failed to parse user:', e);
-            }
-          }
-        }
-      } catch (e) {
-        console.error('Failed to load user from localStorage:', e);
-      }
-    }, []);
-
-    if (!currentUser) return null;
-
-    if (currentUser.role === UserRole.SUPERVISOR) {
-      return (
-        <Suspense fallback={<Loading size="md" message="Loading..." />}>
-          <SupervisorShell user={currentUser} onLogout={onLogout} />
-        </Suspense>
-      );
-    }
-
-    return (
-      <Suspense fallback={<Loading size="md" message="Loading..." />}>
-        <AdminShell user={currentUser} onLogout={onLogout} />
-      </Suspense>
-    );
-  };
-
-  const StaffDashboardWrapper: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
-    const [currentUser, setCurrentUser] = useState<User | null>(null);
-
-    useEffect(() => {
-      try {
-        if (typeof window !== 'undefined' && window.localStorage) {
-          const savedUser = localStorage.getItem('furama_user');
-          if (savedUser) {
-            try {
-              setCurrentUser(JSON.parse(savedUser));
-            } catch (e) {
-              console.error('Failed to parse user:', e);
-            }
-          }
-        }
-      } catch (e) {
-        console.error('Failed to load user from localStorage:', e);
-      }
-    }, []);
-
-    if (!currentUser) return null;
-    return (
-      <Suspense fallback={<Loading size="md" message="Loading..." />}>
-        <StaffPortal user={currentUser} onLogout={onLogout} />
-      </Suspense>
-    );
-  };
-
-  const ReceptionDashboardWrapper: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
-    const [currentUser, setCurrentUser] = useState<User | null>(null);
-
-    useEffect(() => {
-      try {
-        if (typeof window !== 'undefined' && window.localStorage) {
-          const savedUser = localStorage.getItem('furama_user');
-          if (savedUser) {
-            try {
-              setCurrentUser(JSON.parse(savedUser));
-            } catch (e) {
-              console.error('Failed to parse user:', e);
-            }
-          }
-        }
-      } catch (e) {
-        console.error('Failed to load user from localStorage:', e);
-      }
-    }, []);
-
-    if (!currentUser) return null;
-    return (
-      <Suspense fallback={<Loading size="md" message="Loading..." />}>
-        <ReceptionPortal user={currentUser} onLogout={onLogout} />
-      </Suspense>
-    );
-  };
 
   const GuestHomeWrapper: React.FC = () => {
     // Simply use the user from parent state, don't duplicate it
@@ -1083,46 +943,9 @@ const AppContent: React.FC = () => {
       <Routes>
         {/* Public Routes */}
         <Route path="/login" element={<GuestLoginPage />} />
-        <Route path="/admin/login" element={<AdminLoginPage />} />
-        <Route path="/staff/login" element={<StaffLoginPage />} />
         <Route path="/driver/login" element={<DriverLoginPage />} />
-        <Route path="/reception/login" element={<ReceptionLoginPage />} />
-        <Route path="/supervisor/login" element={<SupervisorLoginPage />} />
-        <Route path="/in25ad/login" element={<CollectionLoginPage />} />
 
         {/* Protected Routes */}
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute allowedRoles={[UserRole.ADMIN]} redirectTo="/admin/login">
-              <AdminDashboardWrapper onLogout={handleLogout} />
-            </ProtectedRoute>
-          }
-        >
-          <Route index element={<Navigate to="locations" replace />} />
-          <Route path="locations" element={<LocationsTab />} />
-          <Route path="menu" element={<MenuTab />} />
-          <Route path="events" element={<EventsTab />} />
-          <Route path="promos" element={<PromosTab />} />
-          <Route path="users" element={<AdminRouteGuard><UsersTab /></AdminRouteGuard>} />
-          <Route path="guests" element={<GuestsTab />} />
-          <Route path="rooms" element={<RoomsTab />} />
-          <Route path="history" element={<HistoryTab />} />
-          <Route path="fleet" element={<FleetTab />} />
-          <Route path="vehicles" element={<AdminRouteGuard><VehiclesTab /></AdminRouteGuard>} />
-          <Route path="resort-ui" element={<AdminRouteGuard><ResortUiTab /></AdminRouteGuard>} />
-          <Route path="chatbot" element={<AdminRouteGuard><ChatbotModule /></AdminRouteGuard>} />
-        </Route>
-
-        <Route
-          path="/supervisor"
-          element={
-            <ProtectedRoute allowedRoles={[UserRole.SUPERVISOR]} redirectTo="/supervisor/login">
-              <AdminDashboardWrapper onLogout={handleLogout} />
-            </ProtectedRoute>
-          }
-        />
-
         <Route
           path="/driver"
           element={
@@ -1133,26 +956,6 @@ const AppContent: React.FC = () => {
                 </Suspense>
               </ProtectedRoute>
             </ErrorBoundary>
-          }
-        />
-
-        <Route
-          path="/staff"
-          element={
-            <ProtectedRoute allowedRoles={[UserRole.STAFF]} redirectTo="/staff/login">
-              <StaffDashboardWrapper onLogout={handleLogout} />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/reception"
-          element={
-            <ProtectedRoute allowedRoles={[UserRole.RECEPTION]} redirectTo="/reception/login">
-              <ErrorBoundary>
-                <ReceptionDashboardWrapper onLogout={handleLogout} />
-              </ErrorBoundary>
-            </ProtectedRoute>
           }
         />
 
