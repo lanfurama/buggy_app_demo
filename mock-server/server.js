@@ -2,8 +2,12 @@ import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 import { seed } from './seed.js';
+import { state } from './state.js';
 import { authRouter } from './routes/auth.js';
 import { usersRouter } from './routes/users.js';
+import { rideRequestsRouter } from './routes/rideRequests.js';
+import { driversRouter } from './routes/drivers.js';
+import { locationsRouter } from './routes/locations.js';
 
 const PORT = process.env.MOCK_PORT || 8008;
 const app = express();
@@ -21,6 +25,9 @@ app.use((req, _res, next) => {
 const v1 = express.Router();
 v1.use('/auth', authRouter);
 v1.use('/users', usersRouter);
+v1.use('/ride-requests', rideRequestsRouter);
+v1.use('/drivers', driversRouter);
+v1.use('/locations', locationsRouter);
 app.use('/api/v1', v1);
 
 // Health check
@@ -40,3 +47,43 @@ app.listen(PORT, () => {
   console.log(`  Admin:   admin / 123                                   [id: ${seeds.adminId}]`);
   console.log('');
 });
+
+// ─── GPS simulation: nudge driver positions toward assigned ride pickup/dropoff ───
+setInterval(() => {
+  for (const ride of state.rideRequests.values()) {
+    if (!['ASSIGNED', 'ARRIVING', 'ON_TRIP'].includes(ride.status)) continue;
+    if (!ride.driver_id && !ride.driverId) continue;
+
+    const driverId = ride.driver_id ?? ride.driverId;
+    const target = ride.status === 'ON_TRIP' && (ride.dropoff_lat ?? ride.dropoffLat)
+      ? { lat: ride.dropoff_lat ?? ride.dropoffLat, lng: ride.dropoff_lng ?? ride.dropoffLng }
+      : { lat: ride.pickup_lat ?? ride.pickupLat, lng: ride.pickup_lng ?? ride.pickupLng };
+
+    if (target.lat == null) continue;
+
+    // Try string, numeric, and String variants of driverId
+    const cur = state.driverPositions.get(driverId) || state.driverPositions.get(Number(driverId)) || state.driverPositions.get(String(driverId));
+    if (!cur) continue;
+
+    const step = 0.00005;
+    const dLat = target.lat - cur.lat;
+    const dLng = target.lng - cur.lng;
+    const dist = Math.hypot(dLat, dLng);
+    if (dist < step) {
+      cur.lat = target.lat;
+      cur.lng = target.lng;
+    } else {
+      cur.lat += (dLat / dist) * step;
+      cur.lng += (dLng / dist) * step;
+    }
+    cur.updatedAt = Date.now();
+
+    // Also keep user record in sync
+    const driver = state.drivers.get(driverId) || state.drivers.get(Number(driverId)) || state.drivers.get(String(driverId));
+    if (driver) {
+      driver.currentLat = cur.lat;
+      driver.currentLng = cur.lng;
+      driver.locationUpdatedAt = cur.updatedAt;
+    }
+  }
+}, 2000);
