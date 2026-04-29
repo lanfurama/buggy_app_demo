@@ -20,7 +20,6 @@ import {
   MOCK_LOCATIONS,
   MOCK_PROMOTIONS,
   MOCK_KNOWLEDGE,
-  MOCK_USERS,
   MOCK_ROOM_TYPES,
   MOCK_ROOMS,
 } from "../constants";
