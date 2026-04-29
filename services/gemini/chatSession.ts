@@ -69,7 +69,7 @@ export const createChatSession = async () => {
     return await client.chats.create({
       model: "gemini-2.0-flash",
       config: {
-        systemInstruction: `You are the virtual concierge for Furama Resort & Villas Da Nang.
+        systemInstruction: `You are the virtual concierge for Demo Resort.
         Your tone is polite, luxurious, and helpful.
         Assist guests with booking buggies, finding restaurants, and general information.
 

@@ -206,7 +206,7 @@ const EventsList: React.FC<EventsListProps> = ({ onBack }) => {
                         {t('events')}
                     </h2>
                     <p className="text-[10px] tracking-[0.25em] uppercase mt-0.5" style={{ color: 'rgba(253,164,175,0.95)' }}>
-                        Furama Resort · Programme
+                        Demo Resort · Programme
                     </p>
                 </div>
             </div>

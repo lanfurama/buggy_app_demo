@@ -1,6 +1,6 @@
 /**
  * Config Index
- * 
+ *
  * File này map các resort config để tránh dynamic import warning trong Vite.
  * Để thêm config cho resort mới:
  * 1. Tạo file config/[resort-name].config.ts
@@ -8,19 +8,17 @@
  */
 
 import { ResortConfig, RESORT_CONFIG } from './resort.config';
+import { demoConfig } from './demo.config';
 
-// Import resort-specific configs (static imports)
-// Thêm imports cho các resort mới ở đây
-import { RESORT_CONFIG as intercontinentalConfig } from './intercontinental.config';
-import { RESORT_CONFIG as furamaConfig } from './furama.config';
+export { demoConfig };
+export { demoConfig as defaultConfig };
 
 /**
  * Map resort name to their config
  * Thêm entry mới khi có resort-specific config
  */
 const RESORT_CONFIG_MAP: Record<string, ResortConfig> = {
-  'intercontinental': intercontinentalConfig,
-  'furama': furamaConfig,
+  'demo': demoConfig,
   // Thêm các resort khác ở đây
 };
 

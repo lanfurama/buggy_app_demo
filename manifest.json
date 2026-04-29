@@ -1,7 +1,7 @@
 {
   "name": "Demo Resort Concierge",
   "short_name": "Demo Resort",
-  "description": "A comprehensive resort companion app for Furama Resort & Villas Da Nang, featuring buggy booking, internal services, and an AI-powered concierge using Gemini Live and Maps.",
+  "description": "A comprehensive resort companion app for Demo Resort, featuring buggy booking, internal services, and an AI-powered concierge.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8f9fa",

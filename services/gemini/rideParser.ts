@@ -43,7 +43,7 @@ export const parseRideRequestWithContext = async (
 - "P 1", "pê một", "B 1" (nếu ngữ cảnh là phòng) -> Hiểu là "P1" hoặc "B1".
 
 Lưu ý: Hotline có thể nói nhiều cách:
-Bạn là trợ lý điều phối cho ứng dụng Buggy tại Furama Resort Đà Nẵng.
+Bạn là trợ lý điều phối cho ứng dụng Buggy tại Demo Resort Đà Nẵng.
 Nhiệm vụ: Trích xuất thông tin từ câu lệnh điều phối viên thành JSON.
 
 ***QUAN TRỌNG: CẤU TRÚC BẮT BUỘC***

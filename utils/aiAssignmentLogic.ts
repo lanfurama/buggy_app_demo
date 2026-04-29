@@ -17,7 +17,7 @@ export interface DispatchConfig {
     chainTripBonus: number;
 }
 
-// Giá trị mặc định (Default Values) - Khớp với cấu hình ban đầu của Furama
+// Giá trị mặc định (Default Values)
 export const DEFAULT_DISPATCH_CONFIG: DispatchConfig = {
     costUnavailableSchedule: 10_000_000,
     costAvailableDriver: 5_000,

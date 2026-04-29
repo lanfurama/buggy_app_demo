@@ -32,14 +32,9 @@ const DEFAULT_NAV: Record<GuestNavKey, GuestAssetConfig> = {
 };
 
 const DEFAULT_HERO: GuestHeroConfig = {
-  primaryImageUrl:
-    'https://furamavietnam.com/wp-content/uploads/2025/10/furama-resort-danang.jpg',
-  fallbackImageUrls: [
-    'https://furamavietnam.com/wp-content/uploads/2018/07/Furama-Resort-Danang-Exterior-1920x1080.jpg',
-    'https://furamavietnam.com/wp-content/uploads/2018/07/Furama-Resort-Danang-Pool-768x552.jpg',
-  ],
-  overlayImageUrl:
-    'https://www.danang.intercontinental.com/wp-content/uploads/2023/08/Beach-Landscape-Shot-scaled.jpg',
+  primaryImageUrl: '',
+  fallbackImageUrls: [],
+  overlayImageUrl: null,
   overlayScrimClass: 'bg-black/35',
 };
 

@@ -12,8 +12,8 @@ export const SYNONYM_MAP: Record<string, string> = {
   "pool": "Lagoon Pool",
   "biển": "Main Lobby",
   "bãi biển": "Main Lobby",
-  "villa reception": "Furama Villas Reception",
-  "lễ tân khu villa": "Furama Villas Reception",
+  "villa reception": "Resort Villas Reception",
+  "lễ tân khu villa": "Resort Villas Reception",
 };
 
 export function levenshteinDistance(str1: string, str2: string): number {
