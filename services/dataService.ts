@@ -31,25 +31,12 @@ const resortConfig = getDefaultResortConfig();
 
 /** Map tên ngôn ngữ đầy đủ + country code variants → mã ISO quốc tế */
 const LANGUAGE_NAME_TO_CODE: Record<string, string> = {
-  // Full names
   english: 'en',
   vietnamese: 'vi',
-  korean: 'ko',
-  japanese: 'ja',
-  chinese: 'zh',
-  french: 'fr',
-  russian: 'ru',
-  // Country code variants (DB may store these instead of ISO language codes)
   vn: 'vi',
-  kr: 'ko',
-  jp: 'ja',
-  cn: 'zh',
-  tw: 'zh',  // Taiwan → Chinese
-  gb: 'en',  // Great Britain → English
-  us: 'en',  // United States → English
-  au: 'en',  // Australia → English
-  ph: 'en',  // Philippines → English
-  za: 'en',  // South Africa → English
+  gb: 'en',
+  us: 'en',
+  au: 'en',
 };
 
 /** Chuẩn hoá giá trị language về mã ISO (en/vi/ko/ja/zh/fr/ru).
@@ -60,7 +47,7 @@ export const normalizeLanguageCode = (lang?: string | null): string => {
   const lower = lang.toLowerCase().trim();
   if (LANGUAGE_NAME_TO_CODE[lower]) return LANGUAGE_NAME_TO_CODE[lower];
   // Already a valid ISO language code
-  const validCodes = ['en', 'vi', 'ko', 'ja', 'zh', 'fr', 'ru'];
+  const validCodes = ['en', 'vi'];
   if (validCodes.includes(lower)) return lower;
   return 'en';
 };

@@ -6,7 +6,7 @@ import { getActiveResortUiConfig, ResortUiConfigRow } from '../services/dataServ
 import type { GuestUiConfig } from '../config/guestUi.types';
 import type { ServiceMenuConfig } from '../config/serviceVisual.types';
 
-type Language = 'en' | 'vi' | 'ko' | 'ja' | 'zh' | 'fr' | 'ru';
+type Language = 'en' | 'vi';
 
 interface LanguageContextProps {
   language: Language;
@@ -38,7 +38,7 @@ function dbRowToResortConfig(row: ResortUiConfigRow): ResortConfig {
   };
 }
 
-const VALID_LANGS: Language[] = ['en', 'vi', 'ko', 'ja', 'zh', 'fr', 'ru'];
+const VALID_LANGS: Language[] = ['en', 'vi'];
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {

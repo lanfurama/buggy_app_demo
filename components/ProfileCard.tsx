@@ -5,73 +5,18 @@ import { Edit2, Lock, Eye, EyeOff, Save, Globe, Calendar, Copy, Check } from 'lu
 import { useTranslation } from '../contexts/LanguageContext';
 import { useToast } from '../hooks/useToast';
 
-const SUPPORTED_LANGUAGES = ['en', 'vi', 'ko', 'ja', 'zh', 'fr', 'ru'];
+const SUPPORTED_LANGUAGES = ['en', 'vi'];
 
 /** Tên mỗi ngôn ngữ theo từng ngôn ngữ giao diện */
 const LANGUAGE_LABELS_BY_UI: Record<string, Record<string, string>> = {
     en: {
         en: 'English',
         vi: 'Vietnamese',
-        ko: 'Korean',
-        ja: 'Japanese',
-        zh: 'Chinese',
-        fr: 'French',
-        ru: 'Russian'
     },
     vi: {
         en: 'Tiếng Anh',
         vi: 'Tiếng Việt',
-        ko: 'Tiếng Hàn',
-        ja: 'Tiếng Nhật',
-        zh: 'Tiếng Trung',
-        fr: 'Tiếng Pháp',
-        ru: 'Tiếng Nga'
     },
-    ko: {
-        en: '영어',
-        vi: '베트남어',
-        ko: '한국어',
-        ja: '일본어',
-        zh: '중국어',
-        fr: '프랑스어',
-        ru: '러시아어'
-    },
-    ja: {
-        en: '英語',
-        vi: 'ベトナム語',
-        ko: '韓国語',
-        ja: '日本語',
-        zh: '中国語',
-        fr: 'フランス語',
-        ru: 'ロシア語'
-    },
-    zh: {
-        en: '英语',
-        vi: '越南语',
-        ko: '韩语',
-        ja: '日语',
-        zh: '中文',
-        fr: '法语',
-        ru: '俄语'
-    },
-    fr: {
-        en: 'Anglais',
-        vi: 'Vietnamien',
-        ko: 'Coréen',
-        ja: 'Japonais',
-        zh: 'Chinois',
-        fr: 'Français',
-        ru: 'Russe'
-    },
-    ru: {
-        en: 'Английский',
-        vi: 'Вьетнамский',
-        ko: 'Корейский',
-        ja: 'Японский',
-        zh: 'Китайский',
-        fr: 'Французский',
-        ru: 'Русский'
-    }
 };
 
 interface ProfileCardProps {

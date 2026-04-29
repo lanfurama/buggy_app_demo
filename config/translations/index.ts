@@ -9,16 +9,11 @@
 
 import { Translations } from './default';
 
-// Import resort-specific translations (static imports)
-// Thêm imports cho các resort mới ở đây
-import { RESORT_TRANSLATIONS as intercontinentalTranslations } from './intercontinental';
-
 /**
  * Map resort name (lowercase) to their translations
  * Thêm entry mới khi có resort-specific translations
  */
 const RESORT_TRANSLATIONS_MAP: Record<string, Translations> = {
-  'intercontinental': intercontinentalTranslations,
   // Thêm các resort khác ở đây
 };
 

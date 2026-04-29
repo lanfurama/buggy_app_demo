@@ -15,11 +15,6 @@ interface HistoryRideCardProps {
 const localeForLanguage = (lang: string): string => {
     switch (lang) {
         case 'vi': return 'vi-VN';
-        case 'ko': return 'ko-KR';
-        case 'ja': return 'ja-JP';
-        case 'zh': return 'zh-CN';
-        case 'fr': return 'fr-FR';
-        case 'ru': return 'ru-RU';
         default: return 'en-US';
     }
 };

@@ -8,11 +8,6 @@
 
 import EN from './lang.en';
 import VI from './lang.vi';
-import KO from './lang.ko';
-import JA from './lang.ja';
-import ZH from './lang.zh';
-import FR from './lang.fr';
-import RU from './lang.ru';
 
 export interface Translations {
   [key: string]: Record<string, string>;
@@ -539,11 +534,6 @@ const VI_TRANSLATIONS: Record<string, string> = {
 export const DEFAULT_TRANSLATIONS: Translations = {
   en: EN,
   vi: VI,
-  ko: KO,
-  ja: JA,
-  zh: ZH,
-  fr: FR,
-  ru: RU,
 };
 /*
     // Hero

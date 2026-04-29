@@ -27,14 +27,9 @@ interface ServiceChatProps {
 }
 
 const SUPPORTED_LANGUAGES = [
-    'Original', 
-    'Vietnamese', 
-    'English', 
-    'Korean', 
-    'Japanese', 
-    'Chinese', 
-    'French', 
-    'Russian'
+    'Original',
+    'Vietnamese',
+    'English',
 ];
 
 const ServiceChat: React.FC<ServiceChatProps> = ({ 
@@ -121,30 +116,14 @@ const ServiceChat: React.FC<ServiceChatProps> = ({
             // Full names (lowercase for case-insensitive lookup)
             'english': 'English',
             'vietnamese': 'Vietnamese',
-            'korean': 'Korean',
-            'japanese': 'Japanese',
-            'chinese': 'Chinese',
-            'french': 'French',
-            'russian': 'Russian',
             // ISO codes
             'en': 'English',
             'vi': 'Vietnamese',
-            'ko': 'Korean',
-            'ja': 'Japanese',
-            'zh': 'Chinese',
-            'fr': 'French',
-            'ru': 'Russian',
             // Common country code variants
             'vn': 'Vietnamese',
-            'kr': 'Korean',
-            'jp': 'Japanese',
-            'cn': 'Chinese',
-            'tw': 'Chinese',
             'gb': 'English',
             'us': 'English',
             'au': 'English',
-            'ph': 'English',
-            'za': 'English',
         };
         return langMap[appLang.toLowerCase().trim()] || 'Original';
     };
