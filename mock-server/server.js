@@ -8,6 +8,11 @@ import { usersRouter } from './routes/users.js';
 import { rideRequestsRouter } from './routes/rideRequests.js';
 import { driversRouter } from './routes/drivers.js';
 import { locationsRouter } from './routes/locations.js';
+import { menuItemsRouter } from './routes/menuItems.js';
+import { serviceRequestsRouter } from './routes/serviceRequests.js';
+import { eventsRouter } from './routes/events.js';
+import { promotionsRouter } from './routes/promotions.js';
+import { resortUiConfigRouter } from './routes/resortUiConfig.js';
 
 const PORT = process.env.MOCK_PORT || 8008;
 const app = express();
@@ -28,6 +33,11 @@ v1.use('/users', usersRouter);
 v1.use('/ride-requests', rideRequestsRouter);
 v1.use('/drivers', driversRouter);
 v1.use('/locations', locationsRouter);
+v1.use('/menu-items', menuItemsRouter);
+v1.use('/service-requests', serviceRequestsRouter);
+v1.use('/resort-events', eventsRouter);
+v1.use('/promotions', promotionsRouter);
+v1.use('/resort-ui-config', resortUiConfigRouter);
 app.use('/api/v1', v1);
 
 // Health check
