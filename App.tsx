@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, Suspense, lazy, useCallback, memo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, Suspense, lazy, useCallback } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { AppView, User, UserRole } from './types';
@@ -60,8 +60,6 @@ const ProtectedRoute: React.FC<{
     return <Navigate to={redirectTo} replace />;
   }
 };
-
-import PWAInstallPrompt from './components/PWAInstallPrompt';
 
 // Main Inner Component to access Context
 const AppContent: React.FC = () => {
